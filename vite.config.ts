@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 /**
@@ -21,6 +21,31 @@ function buildInfo() {
 }
 const build = buildInfo()
 
+/**
+ * Cloudflare Web Analytics: cookieless page-view counts. Added to production builds
+ * only, so working on the app locally doesn't count as visits. The token is public
+ * (it ends up in the page either way).
+ */
+const CLOUDFLARE_BEACON_TOKEN = '3670a058d97c41f7a24cd1d44fcf27b3'
+
+function cloudflareAnalytics(): Plugin {
+  return {
+    name: 'cloudflare-web-analytics',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'script',
+        attrs: {
+          type: 'module',
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          'data-cf-beacon': JSON.stringify({ token: CLOUDFLARE_BEACON_TOKEN }),
+        },
+        injectTo: 'body',
+      },
+    ],
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   define: {
@@ -33,6 +58,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    cloudflareAnalytics(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
