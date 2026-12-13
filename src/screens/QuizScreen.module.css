@@ -357,7 +357,6 @@
 .choiceFront {
   display: grid;
   grid-template-columns: 56px 1fr 56px;
-  min-height: 76px;
   padding-inline: var(--space-2);
 }
 
@@ -415,6 +414,7 @@
 
 /* "Play the note": listening, with the switch to the keys beside it. */
 .listenRow {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -536,9 +536,18 @@
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    justify-content: center;
     padding-inline: 12px;
     margin-inline: -12px;
+  }
+
+  /* Centred while they fit; when they don't, they start at the top rather than
+     spilling off it (justify-content: center would cut off the first answer). */
+  .answers > :first-child {
+    margin-top: auto;
+  }
+
+  .answers > :last-child {
+    margin-bottom: auto;
   }
 
   .staffCard {
@@ -561,31 +570,72 @@
   }
 }
 
-/* Phones on their side: very little height, so a smaller cat. */
+/* Phones on their side: very little height. A smaller cat, an even split, and
+   compact answers that use the column's whole height. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .main {
-    --cat-w: 84px;
+  .screen {
+    padding-bottom: var(--space-3);
+    gap: var(--space-3);
   }
 
-  /* The keys need the whole column, so they don't step down to line up with the card. */
-  .catMain.keysMain .answers {
+  .main {
+    --cat-w: 84px;
+    gap: var(--space-5);
+  }
+
+  .main,
+  .main.keysMain {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .catMain .answers {
     padding-top: 0;
   }
 
-  .keysMain .answers,
-  .keysMain .footer {
+  .answers,
+  .footer {
     gap: var(--space-2);
   }
 
-  .keysMain .feedback {
+  .choices {
+    --choice-gap: var(--space-2);
+  }
+
+  /* .choices for weight: the large button sets its own 64px minimum. */
+  .choices .choiceFront {
+    min-height: 48px;
+    padding-block: var(--space-1);
+    grid-template-columns: 36px 1fr 36px;
+  }
+
+  .choiceLabel {
+    font-size: 1.1875rem;
+  }
+
+  .choiceDetail {
+    font-size: 0.8125rem;
+    margin-top: 0;
+  }
+
+  .feedback {
     min-height: 1.5rem;
     font-size: 1.125rem;
   }
 
-  .keysMain .footer .compactFront {
-    min-height: 50px;
+  .footer .compactFront {
+    min-height: 48px;
     padding-block: var(--space-2);
     font-size: 1.125rem;
+  }
+
+  .toKeysFront {
+    width: 64px;
+    min-height: 88px;
+  }
+
+  /* No room under the staff for the little keyboard; the answer is beside it. */
+  .keysReveal {
+    display: none;
   }
 }
 
@@ -611,10 +661,6 @@
 
   .choices {
     --choice-gap: var(--space-2);
-  }
-
-  .choiceFront {
-    min-height: 64px;
   }
 
   .footerButtons .footerFront {
@@ -662,10 +708,6 @@
     font-size: 1.125rem;
   }
 
-  .choiceFront {
-    min-height: 56px;
-  }
-
   .choiceLabel {
     font-size: 1.375rem;
   }
@@ -686,12 +728,50 @@
     --cat-w: 96px;
   }
 
-  .choiceFront {
-    min-height: 58px;
+  .choiceLabel {
+    font-size: 1.375rem;
+  }
+}
+
+/* The smallest phones (iPhone SE, 1st generation: 320×568): every pixel to the
+   staff. A smaller cat and slimmer answers. */
+@media (orientation: portrait) and (max-height: 600px) {
+  .screen {
+    gap: var(--space-2);
+  }
+
+  .main {
+    --cat-w: 76px;
+  }
+
+  .choices .choiceFront {
+    min-height: 50px;
+    padding-block: var(--space-2);
   }
 
   .choiceLabel {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
+  }
+
+  .footer .compactFront {
+    min-height: 46px;
+  }
+
+  .feedback {
+    min-height: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .toKeysFront {
+    min-height: 88px;
+  }
+}
+
+/* Narrow phones: keep "Question 1 of 10" on one line. */
+@media (max-width: 359px) {
+  .progressText {
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 }
 

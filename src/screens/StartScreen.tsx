@@ -83,11 +83,20 @@ export function StartScreen() {
             </button>
 
             <div className={styles.modes}>
-              <Button3D size="lg" onClick={() => beginRound('quiz')}>
+              <Button3D
+                size="lg"
+                frontClassName={styles.modeFront}
+                onClick={() => beginRound('quiz')}
+              >
                 <IconListCheck size={24} aria-hidden="true" />
                 {t('start.quizMe')}
               </Button3D>
-              <Button3D variant="secondary" size="lg" onClick={() => beginRound('play')}>
+              <Button3D
+                variant="secondary"
+                size="lg"
+                frontClassName={styles.modeFront}
+                onClick={() => beginRound('play')}
+              >
                 <IconPiano size={24} aria-hidden="true" />
                 {t('start.playNote')}
               </Button3D>

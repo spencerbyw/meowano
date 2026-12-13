@@ -90,8 +90,9 @@
   }
 }
 
-/* Narrow phones: tighter, to share the row with the switch to the keys. */
-@media (max-width: 420px) {
+/* Narrow (a phone, or a column beside the staff): tighter, to share the row with
+   the switch to the keys. The quiz makes that row a container. */
+@container (max-width: 400px) {
   .panel {
     gap: var(--space-3);
     padding-inline: var(--space-3);
@@ -105,5 +106,12 @@
   .mic > svg {
     width: 26px;
     height: 26px;
+  }
+}
+
+/* Very narrow: the words and button need the room more than the mic badge. */
+@container (max-width: 300px) {
+  .panel .mic {
+    display: none;
   }
 }
