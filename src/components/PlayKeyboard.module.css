@@ -59,3 +59,10 @@
     --key-label-gap: 8px;
   }
 }
+
+/* The smallest phones on their side (568×320). */
+@media (orientation: landscape) and (max-height: 360px) {
+  .keys {
+    height: 88px;
+  }
+}

@@ -349,8 +349,10 @@
   color: var(--color-on-candy);
 }
 
-/* Wide screens: the cat and tempo on the left, the settings on the right. */
-@media (orientation: landscape) and (min-width: 700px) {
+/* Wide screens (and any phone on its side): the cat and tempo on the left, the
+   settings on the right. */
+@media (orientation: landscape) and (min-width: 700px),
+  (orientation: landscape) and (max-height: 500px) {
   .top {
     max-width: 960px;
   }

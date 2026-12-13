@@ -48,6 +48,31 @@
   .lg .cat {
     --cat-w: 84px;
   }
+
+  .lg .word {
+    font-size: 3rem;
+  }
+}
+
+/* Small phones on their side: smaller still, to fit beside the start panel. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  .lg .cat {
+    --cat-w: 64px;
+  }
+
+  .lg .word {
+    font-size: 2.375rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 600px) {
+  .lg .cat {
+    --cat-w: 52px;
+  }
+
+  .lg .word {
+    font-size: 1.875rem;
+  }
 }
 
 .sm .cat {

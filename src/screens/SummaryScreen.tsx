@@ -44,9 +44,7 @@ export function SummaryScreen() {
             ) : (
               <IconStarFilled size={80} className={styles.star} aria-hidden="true" />
             )}
-            <h1 className={styles.title}>
-              {t(catMode ? 'summary.titleCat' : 'summary.title')}
-            </h1>
+            <h1 className={styles.title}>{t('summary.title')}</h1>
           </div>
 
           <section className={styles.stats}>

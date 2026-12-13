@@ -18,6 +18,10 @@
     0 14px 36px hsl(var(--color-shadow) / 0.22);
   transform-origin: var(--radix-popover-content-transform-origin);
   animation: menu-in 380ms var(--ease-spring);
+  /* Short screens (a phone on its side): scroll rather than run off the bottom. */
+  max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menu[data-state='closed'] {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { PeekCat } from './PeekCat'
 import styles from './Logo.module.css'
 
@@ -28,6 +29,7 @@ export function Logo({
   asHeading,
   children,
 }: LogoProps) {
+  const { t } = useTranslation()
   const Word = asHeading ? 'h1' : 'span'
   return (
     <span className={`${styles.logo} ${styles[size]}`}>
@@ -41,7 +43,7 @@ export function Logo({
         className={[styles.cat, catClassName].filter(Boolean).join(' ')}
       />
       <Word className={styles.word}>
-        Kiano
+        {t('app.name')}
         {children}
       </Word>
     </span>
