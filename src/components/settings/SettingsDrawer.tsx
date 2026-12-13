@@ -317,7 +317,7 @@ export function SettingsDrawer() {
                 }}
               >
                 <IconMicrophone size={20} aria-hidden="true" />
-                Test the microphone
+                {t('settings.micTest')}
               </Button3D>
             </Section>
 
