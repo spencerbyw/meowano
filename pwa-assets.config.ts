@@ -6,7 +6,7 @@ import {
   type AppleDeviceSize,
 } from '@vite-pwa/assets-generator/config'
 
-// Launch screens for the installed iOS app: the cat on the app's background colour
+// Launch screens for the installed iOS app: the icon on the app's background colour
 // (light and dark), so opening it doesn't flash white. Many devices share a screen
 // size, so generate each size once. Skips the 4" iPhone SE, which can't run iOS 16+.
 const splashSizes: Record<string, AppleDeviceSize> = {}
@@ -15,24 +15,15 @@ for (const size of Object.values(appleSplashScreenSizes) as AppleDeviceSize[]) {
   splashSizes[`${size.width}x${size.height}`] = size
 }
 
-// favicon.svg already draws its own pink rounded square, so the home-screen icons
-// need little or no extra padding (the preset's default 30% shrank the cat).
+// app-icon.svg draws its own rounded tile, so nothing here adds a background to it. The
+// iOS and Android home-screen icons are cropped differently, and favicon.ico comes from
+// the simpler favicon.svg, so scripts/icons.mjs makes those.
 export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {
-    ...minimal2023Preset,
-    // Android crops maskable icons to a circle ~80% wide; 8% keeps the ear tips inside.
-    maskable: {
-      ...minimal2023Preset.maskable,
-      padding: 0.08,
-      resizeOptions: { background: '#ff7aae' },
-    },
-    // iOS rounds the corners itself, so fill the whole square.
-    apple: {
-      ...minimal2023Preset.apple,
-      padding: 0,
-      resizeOptions: { background: '#ff7aae' },
-    },
+    transparent: { ...minimal2023Preset.transparent, favicons: [] },
+    maskable: { ...minimal2023Preset.maskable, sizes: [] },
+    apple: { ...minimal2023Preset.apple, sizes: [] },
     appleSplashScreens: createAppleSplashScreens(
       {
         // The icon is (1 - padding) of the screen's shorter side.
@@ -48,5 +39,5 @@ export default defineConfig({
       splashSizes,
     ),
   },
-  images: ['public/favicon.svg'],
+  images: ['public/app-icon.svg'],
 })

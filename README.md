@@ -21,4 +21,5 @@ npm run format     # prettier
 - `src/i18n/` — i18next setup and English strings
 - `src/styles/` — design tokens and global styles
 
-App icons are generated from `public/favicon.svg` with `npm run pwa-assets`.
+Icons are generated with `npm run pwa-assets`: the browser tab’s from `public/favicon.svg`,
+and the installed app’s (with the iOS launch screens) from `public/app-icon.svg`.
