@@ -15,13 +15,13 @@ for (const size of Object.values(appleSplashScreenSizes) as AppleDeviceSize[]) {
   splashSizes[`${size.width}x${size.height}`] = size
 }
 
-// favicon.svg draws its own rounded tile, so nothing here adds a background to it. The
-// iOS and Android home-screen icons are cropped differently, so
-// scripts/full-bleed-icons.mjs makes those.
+// app-icon.svg draws its own rounded tile, so nothing here adds a background to it. The
+// iOS and Android home-screen icons are cropped differently, and favicon.ico comes from
+// the simpler favicon.svg, so scripts/icons.mjs makes those.
 export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {
-    ...minimal2023Preset,
+    transparent: { ...minimal2023Preset.transparent, favicons: [] },
     maskable: { ...minimal2023Preset.maskable, sizes: [] },
     apple: { ...minimal2023Preset.apple, sizes: [] },
     appleSplashScreens: createAppleSplashScreens(
@@ -39,5 +39,5 @@ export default defineConfig({
       splashSizes,
     ),
   },
-  images: ['public/favicon.svg'],
+  images: ['public/app-icon.svg'],
 })
