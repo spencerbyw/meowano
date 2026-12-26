@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Confetti } from '../components/Confetti'
 import { Footer } from '../components/Footer'
+import { InstallInvite } from '../components/install/InstallInvite'
 import { Logo } from '../components/Logo'
 import { SettingsButton } from '../components/settings/SettingsButton'
 import { Splash } from '../components/Splash'
@@ -28,6 +29,7 @@ export function StartScreen() {
         .join(' ')}
     >
       <Toybox className={styles.toybox} />
+      <InstallInvite className={styles.invite} />
       <SettingsButton className={styles.settings} />
       <div className="scroll-area">
         <main className={styles.main}>

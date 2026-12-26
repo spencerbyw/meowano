@@ -1,3 +1,4 @@
+import { InstallGuide } from './components/install/InstallGuide'
 import { SettingsDrawer } from './components/settings/SettingsDrawer'
 import { useQuiz } from './quiz/store'
 import { KeyboardScreen } from './screens/KeyboardScreen'
@@ -31,6 +32,7 @@ export default function App() {
         <StartScreen />
       )}
       <SettingsDrawer />
+      <InstallGuide />
     </>
   )
 }
