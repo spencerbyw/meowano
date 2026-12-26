@@ -12,6 +12,7 @@ import {
   IconPlant2,
   IconRocket,
   IconSeedling,
+  IconSquarePlus,
   IconSun,
   IconTree,
   IconVolume,
@@ -23,6 +24,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { unlockAudio } from '../../audio/engine'
 import { startMic } from '../../audio/mic'
+import { platform, useCanInstall, useInstall } from '../../install/store'
 import { useQuiz } from '../../quiz/store'
 import { PRESET_ORDER } from '../../settings/presets'
 import { useSettings } from '../../settings/store'
@@ -70,6 +72,7 @@ export function SettingsDrawer() {
   const open = useUi((s) => s.settingsOpen)
   const setOpen = useUi((s) => s.setSettingsOpen)
   const settings = useSettings()
+  const canInstall = useCanInstall()
   const { practice: p, updatePractice } = settings
 
   return (
@@ -326,6 +329,16 @@ export function SettingsDrawer() {
               title={t('settings.app')}
               icon={<IconCat size={22} aria-hidden="true" />}
             >
+              {canInstall && (
+                <Button3D
+                  variant="secondary"
+                  size="sm"
+                  onClick={useInstall.getState().install}
+                >
+                  <IconSquarePlus size={20} aria-hidden="true" />
+                  {t(platform.mobile ? 'install.titleHome' : 'install.titleComputer')}
+                </Button3D>
+              )}
               <Segmented<ThemeSetting>
                 label={t('settings.theme')}
                 value={settings.theme}

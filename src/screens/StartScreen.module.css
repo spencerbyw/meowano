@@ -111,6 +111,17 @@
   z-index: 1;
 }
 
+.invite {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  /* Between the two corner buttons. */
+  width: max-content;
+  max-width: calc(100% - 2 * 80px);
+  z-index: 1;
+}
+
 .level {
   align-self: center;
   display: inline-flex;
@@ -156,6 +167,12 @@
       calc(var(--safe-left) + var(--space-4));
   }
 
+  /* Beside the toybox button, over the logo: the panel is in the middle here. */
+  .invite {
+    left: calc(var(--safe-left) + 84px);
+    transform: none;
+  }
+
   .hero {
     flex-shrink: 1;
     min-width: 0;
@@ -189,6 +206,13 @@
   .panel .modes .modeFront {
     min-height: 48px;
     padding-block: var(--space-2);
+  }
+}
+
+/* No room for it there on smaller phones. Settings has the guide too. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 760px) {
+  .invite {
+    display: none;
   }
 }
 

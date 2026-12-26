@@ -18,6 +18,7 @@ npm run format     # prettier
 - `src/music/` — theory helpers, ranges, question generator, answer formatting
 - `src/settings/` — settings types, presets, persisted store, theme hook
 - `src/components/` — UI components (VexFlow staff, footer, …)
+- `src/install/` — “Add to home screen”: browser detection and each one’s steps
 - `src/i18n/` — i18next setup and English strings
 - `src/styles/` — design tokens and global styles
 
